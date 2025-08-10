@@ -1,0 +1,115 @@
+{
+  "manifest_version": 3,
+  "name": "Job Application AI Assistant",
+  "version": "1.0.0",
+  "description": "AI-powered assistant that analyzes job postings and provides personalized recommendations based on your resume",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "https://*.indeed.com/*",
+    "https://*.glassdoor.com/*",
+    "https://*.monster.com/*",
+    "https://*.ziprecruiter.com/*",
+    "https://*.angellist.com/*",
+    "https://*.greenhouse.io/*",
+    "https://*.lever.co/*",
+    "https://*.workday.com/*",
+    "https://*.ashbyhq.com/*",
+    "https://*.bamboohr.com/*",
+    "https://*.icims.com/*",
+    "https://*.taleo.net/*",
+    "https://*.successfactors.com/*",
+    "https://*.smartrecruiters.com/*",
+    "https://*.jazz.co/*",
+    "https://*.breezy.hr/*",
+    "https://*.workable.com/*",
+    "https://*.jobvite.com/*",
+    "https://*.ultipro.com/*",
+    "https://*.paylocity.com/*",
+    "https://*.paycom.com/*",
+    "https://*.namely.com/*",
+    "https://*.recruiterbox.com/*",
+    "https://*.bullhornstaffing.com/*",
+    "https://*.catsone.com/*",
+    "https://*.clearcompany.com/*",
+    "https://*.newton.co/*",
+    "https://*.paradox.ai/*",
+    "https://*.fountain.com/*",
+    "https://boards.greenhouse.io/*",
+    "https://jobs.lever.co/*",
+    "https://jobs.ashbyhq.com/*",
+    "https://app.trinethire.com/*",
+    "https://*.myworkdayjobs.com/*"
+  ],
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.linkedin.com/*",
+        "https://*.indeed.com/*",
+        "https://*.glassdoor.com/*",
+        "https://*.monster.com/*",
+        "https://*.ziprecruiter.com/*",
+        "https://*.angellist.com/*",
+        "https://*.greenhouse.io/*",
+        "https://*.lever.co/*",
+        "https://*.workday.com/*",
+        "https://*.ashbyhq.com/*",
+        "https://*.bamboohr.com/*",
+        "https://*.icims.com/*",
+        "https://*.taleo.net/*",
+        "https://*.successfactors.com/*",
+        "https://*.smartrecruiters.com/*",
+        "https://*.jazz.co/*",
+        "https://*.breezy.hr/*",
+        "https://*.workable.com/*",
+        "https://*.jobvite.com/*",
+        "https://*.ultipro.com/*",
+        "https://*.paylocity.com/*",
+        "https://*.paycom.com/*",
+        "https://*.namely.com/*",
+        "https://*.recruiterbox.com/*",
+        "https://*.bullhornstaffing.com/*",
+        "https://*.catsone.com/*",
+        "https://*.clearcompany.com/*",
+        "https://*.newton.co/*",
+        "https://*.paradox.ai/*",
+        "https://*.fountain.com/*",
+        "https://boards.greenhouse.io/*",
+        "https://jobs.lever.co/*",
+        "https://jobs.ashbyhq.com/*",
+        "https://app.trinethire.com/*",
+        "https://*.myworkdayjobs.com/*"
+      ],
+      "js": ["js/content.js"],
+      "css": ["css/overlay.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["css/overlay.css", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

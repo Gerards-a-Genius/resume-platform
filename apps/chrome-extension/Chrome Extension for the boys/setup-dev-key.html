@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Setup Development API Key</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .warning {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      color: #856404;
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      margin-bottom: 15px;
+      font-family: monospace;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+    }
+    button:hover {
+      background: #5a67d8;
+    }
+    .success {
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 20px;
+      display: none;
+    }
+    .error {
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+      color: #721c24;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 20px;
+      display: none;
+    }
+    .instructions {
+      background: #e3f2fd;
+      border: 1px solid #bbdefb;
+      color: #0d47a1;
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 20px;
+    }
+    code {
+      background: #f5f5f5;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔐 Setup Development API Key</h1>
+    
+    <div class="warning">
+      <strong>⚠️ Security Warning:</strong><br>
+      This is for development only. Delete this file after use!
+    </div>
+
+    <p>Enter your OpenAI API key below. It will be securely stored in Chrome's extension storage.</p>
+    
+    <input 
+      type="password" 
+      id="apiKey" 
+      placeholder="sk-proj-..." 
+      value=""
+    />
+    
+    <button onclick="saveKey()">Save API Key to Extension</button>
+    
+    <div class="success" id="success">
+      ✅ API key saved successfully! You can now:
+      <ol>
+        <li>Delete this file (setup-dev-key.html)</li>
+        <li>Reload the extension</li>
+        <li>Start using the Job Assistant</li>
+      </ol>
+    </div>
+    
+    <div class="error" id="error">
+      ❌ Error: <span id="errorMsg"></span>
+    </div>
+
+    <div class="instructions">
+      <strong>How to use:</strong>
+      <ol>
+        <li>Open this file in Chrome: <code>file:///Users/gerardmartelly/job-assistant-extension/setup-dev-key.html</code></li>
+        <li>Make sure the extension is loaded in Chrome</li>
+        <li>Paste your API key and click Save</li>
+        <li>Delete this file immediately after saving</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    // Check if we're in an extension context
+    if (!chrome || !chrome.storage) {
+      document.getElementById('error').style.display = 'block';
+      document.getElementById('errorMsg').textContent = 'This file must be opened in Chrome with the extension loaded.';
+    }
+
+    async function saveKey() {
+      const apiKey = document.getElementById('apiKey').value.trim();
+      
+      if (!apiKey) {
+        showError('Please enter an API key');
+        return;
+      }
+      
+      if (!apiKey.startsWith('sk-')) {
+        showError('Invalid API key format');
+        return;
+      }
+      
+      try {
+        // Save to extension storage
+        await chrome.storage.sync.set({ apiKey: apiKey });
+        
+        // Also save a flag that this is a dev setup
+        await chrome.storage.sync.set({ devSetup: true });
+        
+        // Show success
+        document.getElementById('success').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
+        
+        // Clear the input
+        document.getElementById('apiKey').value = '';
+        
+        // Auto-delete warning
+        setTimeout(() => {
+          alert('Remember to DELETE this setup file now!');
+        }, 2000);
+        
+      } catch (error) {
+        showError('Failed to save: ' + error.message);
+      }
+    }
+    
+    function showError(msg) {
+      document.getElementById('error').style.display = 'block';
+      document.getElementById('errorMsg').textContent = msg;
+      document.getElementById('success').style.display = 'none';
+    }
+    
+    // Allow Enter key to save
+    document.getElementById('apiKey').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        saveKey();
+      }
+    });
+  </script>
+</body>
+</html>

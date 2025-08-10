@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Application AI Assistant</title>
+  <link rel="stylesheet" href="css/popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Job AI Assistant</h1>
+      <p class="subtitle">Your smart job application companion</p>
+    </header>
+
+    <section class="section">
+      <h2>API Configuration</h2>
+      <div class="input-group">
+        <label for="api-key">OpenAI API Key</label>
+        <input type="password" id="api-key" placeholder="sk-...">
+        <button id="save-api-key" class="btn btn-primary">Save</button>
+      </div>
+      <div id="api-status" class="status"></div>
+    </section>
+
+    <section class="section">
+      <h2>Your Resume</h2>
+      <div class="resume-section">
+        <label for="resume-text">Paste your resume text below:</label>
+        <textarea id="resume-text" class="resume-textarea" placeholder="Paste your complete resume here..."></textarea>
+        <div class="resume-actions">
+          <button id="save-resume" class="btn btn-primary">Save Resume</button>
+          <button id="clear-resume" class="btn btn-link">Clear</button>
+        </div>
+        <div id="resume-status" class="status"></div>
+      </div>
+      <div id="resume-preview" class="resume-preview"></div>
+    </section>
+
+    <section class="section">
+      <h2>n8n Integration</h2>
+      <div class="input-group">
+        <label for="n8n-webhook">n8n Webhook URL</label>
+        <input type="url" id="n8n-webhook" placeholder="https://your-n8n.cloud/webhook/...">
+        <button id="save-n8n-webhook" class="btn btn-primary">Save</button>
+      </div>
+      <div id="n8n-status" class="status"></div>
+      <p class="help-text">Paste your n8n workflow webhook URL to enable AI resume generation</p>
+    </section>
+
+    <section class="section">
+      <h2>Settings</h2>
+      <div class="settings">
+        <label class="checkbox-label">
+          <input type="checkbox" id="auto-analyze" checked>
+          <span>Auto-analyze job pages</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="show-overlay" checked>
+          <span>Show recommendations overlay</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="form-assist" checked>
+          <span>Enable form filling assistance</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="section stats">
+      <h3>Statistics</h3>
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-value" id="jobs-analyzed">0</span>
+          <span class="stat-label">Jobs Analyzed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="match-rate">-</span>
+          <span class="stat-label">Avg Match Rate</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <button id="clear-data" class="btn btn-link">Clear All Data</button>
+    </footer>
+  </div>
+  <script src="js/popup.js"></script>
+</body>
+</html>
